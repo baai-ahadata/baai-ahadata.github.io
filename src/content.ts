@@ -445,8 +445,8 @@ export const HARDWARE: HardwareWork = {
   kicker: { en: 'Work 03 — Hardware', zh: '工作 03 — 硬件' },
   name: 'Ego-Capture',
   lede: {
-    en: 'An open stereo headband for egocentric capture: a 2UQ2 USB stereo kit, two printable shell designs and an Android phone — with the CAD, the capture app and the calibration toolkit published.',
-    zh: '一台用于第一人称采集的双目头环：2UQ2 USB 双目套件、两版可打印外壳，加上一台 Android 手机；结构文件、采集 App 与标定工具全部公开。',
+    en: 'A low-cost stereo headband for egocentric capture, developed on the 2UQ2 USB stereo kit: two printable shell designs and an Android phone, with the shell CAD, capture app and calibration toolkit published.',
+    zh: '一台用于第一人称采集的低成本双目头环，在 2UQ2 USB 双目套件上开发：两版可打印外壳加一台 Android 手机；外壳 CAD、采集 App 与标定工具公开。',
   },
   stats: [
     { value: '2 × 1920×1080', label: { en: 'Stereo views', zh: '双目画面' } },
@@ -466,7 +466,7 @@ export const HARDWARE: HardwareWork = {
       en: 'Fig. 03 — Two trial builds: 1116 rectangular and 25° curved',
       zh: '图 03 — 两版试装件：1116 方形与 25° 环形',
     },
-    meta: 'Open hardware · 2026',
+    meta: 'Low-cost capture · 2026',
   },
   src: 'img/ego-capture/teaser-pair.webp',
 }
@@ -476,8 +476,8 @@ export const HARDWARE_HEAD = {
   kicker: { en: 'Hardware', zh: '硬件' } satisfies Bi,
   title: { en: 'A headband you can build.', zh: '可以自己做出来的头环。' } satisfies Bi,
   aside: {
-    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture turns a 2UQ2 stereo kit into a wearable: two printable shells, a phone as recorder and calibration on a desktop — all published.',
-    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 用 2UQ2 双目套件拼出可穿戴装置：两版可打印外壳、手机录制、桌面标定，全部公开。',
+    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture develops a low-cost wearable on the 2UQ2 stereo kit: two printable shells, a phone as recorder and calibration on a desktop, with the shell CAD, app and guides published.',
+    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 在 2UQ2 双目套件上开发低成本可穿戴装置：两版可打印外壳、手机录制、桌面标定；外壳 CAD、App 与教程公开。',
   } satisfies Bi,
 }
 
@@ -563,16 +563,16 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
     title: 'Ego-Capture',
     lede: {
-      en: 'A stereo headband you can build for ≈¥1,200 in parts: the CAD, capture app and calibration toolkit are published, and one USB-C cable records to a phone.',
-      zh: '一台自己就能装起来的双目头环：零件约 ¥1,200，结构、采集 App 与标定工具全部公开，一根 USB-C 线接手机即可录制。',
+      en: 'A low-cost egocentric data-capture setup developed on the 2UQ2 stereo kit: ≈¥1,200 in parts, shell CAD and capture app published, and one USB-C cable to a phone.',
+      zh: '一套低成本的第一人称数据采集方案，在 2UQ2 双目套件上开发：零件约 ¥1,200，外壳 CAD 与采集 App 公开，一根 USB-C 线接手机录制。',
     } satisfies Bi,
     hook: {
       en: 'Put the camera where the eyes are — record hands, objects and timing in one take.',
       zh: '把相机放到眼睛的位置——一次录下双手、物体与时间。',
     } satisfies Bi,
     meta: {
-      en: 'Open hardware · Trial-fit revisions · Updated 2026-12-09',
-      zh: '开源硬件 · 试装版本 · 更新于 2026-12-09',
+      en: 'Low-cost capture · Trial-fit revisions · Updated 2026-12-09',
+      zh: '低成本采集 · 试装版本 · 更新于 2026-12-09',
     } satisfies Bi,
     actions: [
       {
@@ -613,16 +613,16 @@ export const HARDWARE_PAGE = {
       value: { en: '≈ ¥1,200', zh: '≈ ¥1,200' },
       key: { en: 'Parts per unit', zh: '单套零件成本' },
       note: {
-        en: 'Phone excluded; a catalogue stereo kit plus printed shells, with no custom machining.',
-        zh: '不含手机；货架双目套件加打印外壳，无需定制加工。',
+        en: 'Phone excluded; the 2UQ2 stereo kit plus printed shells, with no custom machining.',
+        zh: '不含手机；2UQ2 双目套件加打印外壳，无需定制加工。',
       },
     },
     {
-      value: { en: 'Published', zh: '全部公开' },
-      key: { en: 'Open', zh: '开源' },
+      value: { en: 'Shell + app', zh: '外壳 + App' },
+      key: { en: 'Based on 2UQ2', zh: '基于 2UQ2' },
       note: {
-        en: 'Capture app, both STEP/STL shells, calibration app and AprilGrid targets.',
-        zh: '采集 App、两版 STEP/STL 外壳、标定工具与 AprilGrid 标定板。',
+        en: 'Shell CAD, capture app and guides for the 2UQ2 stereo kit.',
+        zh: '面向 2UQ2 双目套件的外壳 CAD、采集 App 与教程。',
       },
     },
     {
@@ -682,8 +682,8 @@ export const HARDWARE_PAGE = {
         zh: '把相机放到眼睛的位置，双手、物体和抓取失败的那一瞬就落在同一个画面里——正是做出决定时的那个视角。',
       },
       {
-        en: 'Ego-Capture is built from parts you can source, print and replace: a catalogue 2UQ2 stereo kit, shells printed on a desktop printer, an ordinary Android phone as the recorder, and calibration on a standard Ubuntu desktop. There is no custom board, no capture box and no per-seat software.',
-        zh: 'Ego-Capture 用能买到、能打印、能替换的零件搭起来：货架上的 2UQ2 双目套件、桌面打印机打出的外壳、一台普通 Android 手机负责录制，标定在一台标准 Ubuntu 桌面上完成。没有定制板、没有采集盒，也没有按席位收费的软件。',
+        en: 'Ego-Capture is developed on the 2UQ2 stereo kit: printed shells, an ordinary Android phone as the recorder, and calibration on a standard Ubuntu desktop. There is no custom board, no capture box and no per-seat software.',
+        zh: 'Ego-Capture 在 2UQ2 双目套件上开发：打印外壳、普通 Android 手机负责录制、标定在一台标准 Ubuntu 桌面上完成。没有定制板、没有采集盒，也没有按席位收费的软件。',
       },
       {
         en: 'A small-batch headband lands around ¥1,200 in parts, phone excluded — the stereo kit is most of it, the printed shell a few dollars of filament. For the price of one commercial head-mounted rig, a lab can build half a dozen of these.',
@@ -760,8 +760,8 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'Shells & assembly', zh: '外壳与装配' } satisfies Bi,
     title: { en: 'Two shells, one kit.', zh: '两版外壳，同一套件。' } satisfies Bi,
     intro: {
-      en: 'Nothing here is custom-machined. The stereo kit is a catalogue part, the shells print on any desktop printer, and the fasteners come from a hardware shop — a headband is a shopping list and an afternoon, not a fabrication project. Six steps for the flat case, four for the curved one; the photographs below are the whole build.',
-      zh: '没有需要定制的加工件：双目套件是货架商品，外壳用任何一台桌面打印机打印，固定件来自五金店——装一台头环是一张购物清单加一个下午，而不是一个加工项目。平壳六步、环形四步，下面的照片就是完整装配。',
+      en: 'Nothing here is custom-machined. The shells print on any desktop printer, the build uses the 2UQ2 stereo kit and standard fasteners, and an afternoon is enough — not a fabrication project. Six steps for the flat case, four for the curved one; the photographs below are the whole build.',
+      zh: '没有需要定制的加工件：外壳用任何一台桌面打印机打印，装配使用 2UQ2 双目套件和标准固定件，一个下午就够——不是一个加工项目。平壳六步、环形四步，下面的照片就是完整装配。',
     } satisfies Bi,
     designs: [
       {
@@ -849,8 +849,8 @@ export const HARDWARE_PAGE = {
             alt: { en: 'Curved inner and outer shells with the stereo kit laid out', zh: '环形内外壳与双目套件摆齐' },
             title: { en: 'Lay out the curved kit', zh: '备齐环形套件' },
             detail: {
-              en: 'Two printed shells, the catalogue stereo kit, a strap and a cable — that is the whole build.',
-              zh: '两片打印外壳、货架上的双目套件、头带和一根线——这就是全部零件。',
+              en: 'Two printed shells, the 2UQ2 stereo kit, a strap and a cable — that is the whole build.',
+              zh: '两片打印外壳、2UQ2 双目套件、头带和一根线——这就是全部零件。',
             },
           },
           {

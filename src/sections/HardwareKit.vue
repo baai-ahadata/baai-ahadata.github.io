@@ -52,6 +52,20 @@ const repo = copy.repo
         </a>
       </div>
 
+      <div class="kit__more">
+        <span class="kit__more-label">{{ t(copy.licensesLabel) }}</span>
+        <a
+          v-for="item in copy.licenses"
+          :key="item.label.en"
+          class="kit__more-link"
+          :href="item.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t(item.label) }}<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
       <a
         class="kit__repo"
         :href="repo.href"

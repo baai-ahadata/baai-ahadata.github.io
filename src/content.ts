@@ -618,11 +618,11 @@ export const HARDWARE_PAGE = {
       },
     },
     {
-      value: { en: 'Full pipeline', zh: '全套流程' },
-      key: { en: 'Open & easy', zh: '开放易实现' },
+      value: { en: 'App + shell', zh: 'App + 外壳' },
+      key: { en: 'Open source', zh: '开源' },
       note: {
-        en: 'Shell CAD, capture app, calibration and guides, all accessible.',
-        zh: '外壳 CAD、采集 App、标定与教程，均可获取。',
+        en: 'Capture app Apache-2.0; shell CAD CERN-OHL-S-2.0; calibration and guides accessible.',
+        zh: '采集 App Apache-2.0；外壳 CAD CERN-OHL-S-2.0；标定与教程可获取。',
       },
     },
     {
@@ -647,10 +647,10 @@ export const HARDWARE_PAGE = {
       label: { en: 'Easy at every stage', zh: '每个阶段都省事' } satisfies Bi,
       items: [
         {
-          title: { en: 'Buy or print', zh: '买或打印' },
+          title: { en: 'No custom parts', zh: '无需定制件' },
           note: {
-            en: 'Catalogue stereo kit, printed shells, hardware-store fasteners — no custom parts.',
-            zh: '货架双目套件、打印外壳、五金店固定件——没有定制件。',
+            en: 'Stereo kit, printed shells and standard fasteners — nothing machined.',
+            zh: '双目套件、打印外壳与标准固定件——没有加工件。',
           },
         },
         {
@@ -1036,15 +1036,15 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'Kit', zh: '套件' } satisfies Bi,
     title: { en: 'The parts, and the files.', zh: '零件清单，和能带走的文件。' } satisfies Bi,
     intro: {
-      en: 'Three things make a headband: a stereo kit, a printed shell and a phone. The rest is a short shopping list — and everything you need to download is right below.',
-      zh: '一台头环只需要三样东西：双目套件、打印外壳和一台手机。其余是一张很短的购物清单，要下载的文件都在下面。',
+      en: 'Three things make a headband: a stereo kit, a printed shell and a phone. The rest is a short parts list — and everything you need to download is right below.',
+      zh: '一台头环只需要三样东西：双目套件、打印外壳和一台手机。其余是一份很短的物料清单，要下载的文件都在下面。',
     } satisfies Bi,
     partsLabel: { en: 'The essentials', zh: '三样核心' } satisfies Bi,
     parts: [
       {
         name: { en: 'YLX-2UQ2 stereo kit', zh: 'YLX-2UQ2 双目套件' },
         note: { en: 'Two cameras, one board with IMU, two ribbons.', zh: '两颗相机、一块带 IMU 的主板、两条排线。' },
-        tag: { en: 'Catalogue', zh: '采购' },
+        tag: { en: 'Kit', zh: '套件' },
       },
       {
         name: { en: 'Printed shells', zh: '打印外壳' },
@@ -1076,6 +1076,17 @@ export const HARDWARE_PAGE = {
         meta: { en: 'Android 12+ · debug-signed pre-release', zh: 'Android 12+ · 调试签名预发布' },
         href: SITE.egoapkRelease,
         external: true,
+      },
+    ],
+    licensesLabel: { en: 'Licences', zh: '许可' } satisfies Bi,
+    licenses: [
+      {
+        label: { en: 'Capture app — Apache-2.0', zh: '采集 App — Apache-2.0' },
+        href: 'https://github.com/baai-ahadata/Ego-Capture/blob/main/LICENSE',
+      },
+      {
+        label: { en: 'Shell CAD — CERN-OHL-S-2.0', zh: '外壳 CAD — CERN-OHL-S-2.0' },
+        href: 'https://github.com/baai-ahadata/Ego-Capture/blob/main/LICENSE-hardware',
       },
     ],
     moreLabel: { en: 'Also published', zh: '另已公开' } satisfies Bi,

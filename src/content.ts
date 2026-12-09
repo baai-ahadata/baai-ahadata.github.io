@@ -466,7 +466,7 @@ export const HARDWARE: HardwareWork = {
       en: 'Fig. 03 — Two trial builds: 1116 rectangular and 25° curved',
       zh: '图 03 — 两版试装件：1116 方形与 25° 环形',
     },
-    meta: 'Published shell + app · 2026',
+    meta: 'Open hardware · 2026',
   },
   src: 'img/ego-capture/teaser-pair.webp',
 }
@@ -476,8 +476,8 @@ export const HARDWARE_HEAD = {
   kicker: { en: 'Hardware', zh: '硬件' } satisfies Bi,
   title: { en: 'A headband you can build.', zh: '可以自己做出来的头环。' } satisfies Bi,
   aside: {
-    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture turns a purchased 2UQ2 stereo kit into a wearable: two printable shells, a phone as recorder and calibration on a desktop. Our shell CAD, app and guides are published.',
-    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 把外购 2UQ2 双目套件装成可穿戴装置：两版可打印外壳、手机录制、桌面标定。外壳 CAD、App 与教程公开。',
+    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture turns a 2UQ2 stereo kit into a wearable: two printable shells, a phone as recorder and calibration on a desktop — all published.',
+    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 用 2UQ2 双目套件拼出可穿戴装置：两版可打印外壳、手机录制、桌面标定，全部公开。',
   } satisfies Bi,
 }
 
@@ -563,16 +563,16 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
     title: 'Ego-Capture',
     lede: {
-      en: 'A stereo headband built around a purchased 2UQ2 kit: ≈¥1,200 in parts, our shell CAD and capture app published, and one USB-C cable to a phone.',
-      zh: '一台基于外购 2UQ2 双目套件装起来的头环：零件约 ¥1,200，外壳 CAD 与采集 App 公开，一根 USB-C 线接手机录制。',
+      en: 'A stereo headband you can build for ≈¥1,200 in parts: the CAD, capture app and calibration toolkit are published, and one USB-C cable records to a phone.',
+      zh: '一台自己就能装起来的双目头环：零件约 ¥1,200，结构、采集 App 与标定工具全部公开，一根 USB-C 线接手机即可录制。',
     } satisfies Bi,
     hook: {
       en: 'Put the camera where the eyes are — record hands, objects and timing in one take.',
       zh: '把相机放到眼睛的位置——一次录下双手、物体与时间。',
     } satisfies Bi,
     meta: {
-      en: 'Published build files · Trial-fit revisions · Updated 2026-12-09',
-      zh: '公开结构文件 · 试装版本 · 更新于 2026-12-09',
+      en: 'Open hardware · Trial-fit revisions · Updated 2026-12-09',
+      zh: '开源硬件 · 试装版本 · 更新于 2026-12-09',
     } satisfies Bi,
     actions: [
       {
@@ -618,11 +618,11 @@ export const HARDWARE_PAGE = {
       },
     },
     {
-      value: { en: 'Shell + app', zh: '外壳 + App' },
-      key: { en: 'Published', zh: '公开' },
+      value: { en: 'Published', zh: '全部公开' },
+      key: { en: 'Open', zh: '开源' },
       note: {
-        en: 'Our shell CAD, capture app and guides; the 2UQ2 stereo kit is a purchased module.',
-        zh: '外壳 CAD、采集 App 与教程；2UQ2 双目套件为外购模组。',
+        en: 'Capture app, both STEP/STL shells, calibration app and AprilGrid targets.',
+        zh: '采集 App、两版 STEP/STL 外壳、标定工具与 AprilGrid 标定板。',
       },
     },
     {

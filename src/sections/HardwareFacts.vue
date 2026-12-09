@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * The 30-second summary under the hero: what it is, what it costs, what is
- * published, and how to start — the last card links down to the kit.
+ * The 30-second summary under the hero: cost, openness and plug-in
+ * capture — the three claims the page opens with.
  */
 import { HARDWARE_PAGE } from '@/content'
 import { useI18n } from '@/composables/useI18n'
@@ -43,7 +43,7 @@ const facts = HARDWARE_PAGE.facts
 
 .facts__row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding-block: clamp(1.5rem, 3vw, 2.3rem);
 }
 
@@ -111,19 +111,7 @@ const facts = HARDWARE_PAGE.facts
   color: var(--c-blue);
 }
 
-@media (max-width: 1100px) {
-  .facts__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.3rem 0;
-  }
-
-  .facts__item:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .facts__row {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.1rem;

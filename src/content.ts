@@ -563,8 +563,8 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
     title: 'Ego-Capture',
     lede: {
-      en: 'A stereo headband for egocentric capture: a 2UQ2 USB stereo kit, two printable shell designs and an Android phone. The CAD, the capture app and the calibration toolkit are published.',
-      zh: '一台用于第一人称采集的双目头环：2UQ2 USB 双目套件、两版可打印外壳，加上一台 Android 手机；结构文件、采集 App 与标定工具全部公开。',
+      en: 'A stereo headband you can build for ≈US$100–200 in parts: the CAD, capture app and calibration toolkit are published, and one USB-C cable records to a phone.',
+      zh: '一台自己就能装起来的双目头环：零件约 ¥700–1,400，结构、采集 App 与标定工具全部公开，一根 USB-C 线接手机即可录制。',
     } satisfies Bi,
     hook: {
       en: 'Put the camera where the eyes are — record hands, objects and timing in one take.',
@@ -610,35 +610,27 @@ export const HARDWARE_PAGE = {
 
   facts: [
     {
-      value: { en: 'Stereo + IMU', zh: '双目 + IMU' },
-      key: { en: 'What it is', zh: '是什么' },
-      note: {
-        en: 'Two synchronised cameras and an IMU on a printed headband; an Android phone records.',
-        zh: '打印头环上的两颗同步相机加一颗 IMU，由一台 Android 手机录制。',
-      },
-    },
-    {
       value: { en: '≈ US$100–200', zh: '≈ ¥700–1,400' },
       key: { en: 'Parts per unit', zh: '单套零件成本' },
       note: {
-        en: 'Phone excluded; the stereo kit is most of it. Our estimate at small-batch prices.',
-        zh: '不含手机；大头是双目套件。按小批量价格估算。',
+        en: 'Phone excluded; a catalogue stereo kit plus printed shells, with no custom machining.',
+        zh: '不含手机；货架双目套件加打印外壳，无需定制加工。',
       },
     },
     {
       value: { en: 'Published', zh: '全部公开' },
       key: { en: 'Open', zh: '开源' },
       note: {
-        en: 'App source, calibration tools, STEP/STL shells and targets.',
-        zh: 'App 源码、标定工具、STEP/STL 外壳与标定板。',
+        en: 'Capture app, both STEP/STL shells, calibration app and AprilGrid targets.',
+        zh: '采集 App、两版 STEP/STL 外壳、标定工具与 AprilGrid 标定板。',
       },
     },
     {
-      value: { en: 'Three parts', zh: '三样东西' },
-      key: { en: 'Start', zh: '怎么开始' },
+      value: { en: 'One cable', zh: '一根线' },
+      key: { en: 'Plug in', zh: '即插即用' },
       note: {
-        en: 'A stereo kit, a printed shell and a phone; the files are at the end of the page.',
-        zh: '一套双目套件、一版打印外壳、一台手机；文件在本页末尾。',
+        en: 'Headband → phone over USB-C; the phone records and powers it. A computer is only needed for calibration.',
+        zh: '头环经 USB-C 接手机，录制与供电都由手机完成；只有标定需要电脑。',
       },
     },
   ] as HardwareCostFact[],

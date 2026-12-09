@@ -1009,7 +1009,7 @@ export const HARDWARE_PAGE = {
       {
         label: { en: 'Body & storage', zh: '本体与存储' },
         items: [
-          { label: { en: 'Weight', zh: '重量' }, value: { en: '107 g — 25° shell, assembled, strap excluded', zh: '107 g——25° 环形版装配后，不含头带' } },
+          { label: { en: 'Weight', zh: '重量' }, value: { en: '107 g — 25° shell, assembled; ≈120 g with strap', zh: '107 g——25° 环形版装配后；含头带约 120 g' } },
           { label: { en: 'Power', zh: '供电' }, value: { en: '5 V from the phone', zh: '手机 5 V 供电' } },
           { label: { en: 'Storage', zh: '存储' }, value: { en: '≈ 21 GB per recorded hour', zh: '约 21 GB/小时' } },
           { label: { en: 'Outputs', zh: '输出' }, value: { en: '2 × MKV · timestamps · IMU CSV · session meta (+WAV when audio is valid)', zh: '左右 MKV · 帧时间戳 · IMU CSV · 会话元数据（录音有效时另附 WAV）' } },

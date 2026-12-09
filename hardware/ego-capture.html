@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ego-Capture — a low-cost stereo headband — AhaData Group</title>
+    <meta
+      name="description"
+      content="Ego-Capture is a low-cost stereo headband for egocentric capture, with the shell CAD, capture app, calibration and guides accessible."
+    />
+    <meta name="author" content="BAAI · AhaData Group" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      /* This entry sits one directory below the site root; shared components
+         read the prefix from here (src/composables/useSitePath.ts). */
+      window.__SITE_ROOT__ = '../'
+    </script>
+    <script>
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('ahadata-theme')
+          const query = new URLSearchParams(location.search).get('theme')
+          const mode =
+            query === 'light' || query === 'dark'
+              ? query
+              : stored === 'light' || stored === 'dark'
+                ? stored
+                : 'system'
+          const dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          const theme = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.dataset.themeMode = mode
+          document.documentElement.style.colorScheme = theme
+          const meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0b131b' : '#ffffff')
+        } catch {}
+      })()
+    </script>
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "list",
+            "urls": ["../research.html", "../"],
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="../assets/hardware-CmXiBtw2.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/base-4IOGwI1V.js">
+    <link rel="modulepreload" crossorigin href="../assets/SectionHead-C1ENcbYk.js">
+    <link rel="stylesheet" crossorigin href="../assets/base-C1NBuwhH.css">
+    <link rel="stylesheet" crossorigin href="../assets/SectionHead-CIh6gzNu.css">
+    <link rel="stylesheet" crossorigin href="../assets/hardware-Bh5Fw9r6.css">
+  </head>
+  <body data-page="hardware">
+    <div id="app"></div>
+    <noscript>
+      <p style="max-width: 42rem; margin: 3rem auto; padding: 0 1.5rem; font: 400 1rem/1.7 system-ui, sans-serif; color: #14202b">
+        Ego-Capture is a low-cost stereo headband for egocentric capture, with the whole workflow accessible.
+        <a href="https://github.com/baai-ahadata/Ego-Capture">Source on GitHub</a> ·
+        <a href="../research.html">Research</a>.
+      </p>
+    </noscript>
+  </body>
+</html>

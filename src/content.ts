@@ -445,8 +445,8 @@ export const HARDWARE: HardwareWork = {
   kicker: { en: 'Work 03 — Hardware', zh: '工作 03 — 硬件' },
   name: 'Ego-Capture',
   lede: {
-    en: 'A low-cost stereo headband for egocentric capture, developed on the 2UQ2 USB stereo kit: two printable shell designs and an Android phone, with the shell CAD, capture app and calibration toolkit published.',
-    zh: '一台用于第一人称采集的低成本双目头环，在 2UQ2 USB 双目套件上开发：两版可打印外壳加一台 Android 手机；外壳 CAD、采集 App 与标定工具公开。',
+    en: 'A low-cost stereo headband for egocentric capture: two printable shell designs and an Android phone, with the shell CAD, capture app and calibration toolkit all accessible.',
+    zh: '一台用于第一人称采集的低成本双目头环：两版可打印外壳加一台 Android 手机；外壳 CAD、采集 App 与标定工具均可获取。',
   },
   stats: [
     { value: '2 × 1920×1080', label: { en: 'Stereo views', zh: '双目画面' } },
@@ -476,8 +476,8 @@ export const HARDWARE_HEAD = {
   kicker: { en: 'Hardware', zh: '硬件' } satisfies Bi,
   title: { en: 'A headband you can build.', zh: '可以自己做出来的头环。' } satisfies Bi,
   aside: {
-    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture develops a low-cost wearable on the 2UQ2 stereo kit: two printable shells, a phone as recorder and calibration on a desktop, with the shell CAD, app and guides published.',
-    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 在 2UQ2 双目套件上开发低成本可穿戴装置：两版可打印外壳、手机录制、桌面标定；外壳 CAD、App 与教程公开。',
+    en: 'Egocentric capture needs a camera where the eyes are. Ego-Capture develops a low-cost wearable: two printable shells, a phone as recorder and calibration on a desktop, with the whole workflow accessible.',
+    zh: '第一人称采集需要把相机放在眼睛的位置。Ego-Capture 开发低成本可穿戴装置：两版可打印外壳、手机录制、桌面标定，全套流程均可获取。',
   } satisfies Bi,
 }
 
@@ -563,8 +563,8 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
     title: 'Ego-Capture',
     lede: {
-      en: 'A low-cost egocentric data-capture setup developed on the 2UQ2 stereo kit: ≈¥1,200 in parts, shell CAD and capture app published, and one USB-C cable to a phone.',
-      zh: '一套低成本的第一人称数据采集方案，在 2UQ2 双目套件上开发：零件约 ¥1,200，外壳 CAD 与采集 App 公开，一根 USB-C 线接手机录制。',
+      en: 'A low-cost egocentric data-capture setup with the whole workflow accessible: shell CAD, capture app, calibration and guides, and one USB-C cable to a phone.',
+      zh: '一套低成本的第一人称数据采集方案，全套流程均可获取：外壳 CAD、采集 App、标定与教程，一根 USB-C 线接手机录制。',
     } satisfies Bi,
     hook: {
       en: 'Put the camera where the eyes are — record hands, objects and timing in one take.',
@@ -618,11 +618,11 @@ export const HARDWARE_PAGE = {
       },
     },
     {
-      value: { en: 'Shell + app', zh: '外壳 + App' },
-      key: { en: 'Based on 2UQ2', zh: '基于 2UQ2' },
+      value: { en: 'Full pipeline', zh: '全套流程' },
+      key: { en: 'Open & easy', zh: '开放易实现' },
       note: {
-        en: 'Shell CAD, capture app and guides for the 2UQ2 stereo kit.',
-        zh: '面向 2UQ2 双目套件的外壳 CAD、采集 App 与教程。',
+        en: 'Shell CAD, capture app, calibration and guides, all accessible.',
+        zh: '外壳 CAD、采集 App、标定与教程，均可获取。',
       },
     },
     {

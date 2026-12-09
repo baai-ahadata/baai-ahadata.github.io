@@ -563,8 +563,8 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'AhaData Group — Hardware', zh: 'AhaData Group — 硬件' } satisfies Bi,
     title: 'Ego-Capture',
     lede: {
-      en: 'A stereo headband you can build for ≈US$100–200 in parts: the CAD, capture app and calibration toolkit are published, and one USB-C cable records to a phone.',
-      zh: '一台自己就能装起来的双目头环：零件约 ¥700–1,400，结构、采集 App 与标定工具全部公开，一根 USB-C 线接手机即可录制。',
+      en: 'A stereo headband you can build for ≈¥1,200 in parts: the CAD, capture app and calibration toolkit are published, and one USB-C cable records to a phone.',
+      zh: '一台自己就能装起来的双目头环：零件约 ¥1,200，结构、采集 App 与标定工具全部公开，一根 USB-C 线接手机即可录制。',
     } satisfies Bi,
     hook: {
       en: 'Put the camera where the eyes are — record hands, objects and timing in one take.',
@@ -610,7 +610,7 @@ export const HARDWARE_PAGE = {
 
   facts: [
     {
-      value: { en: '≈ US$100–200', zh: '≈ ¥700–1,400' },
+      value: { en: '≈ ¥1,200', zh: '≈ ¥1,200' },
       key: { en: 'Parts per unit', zh: '单套零件成本' },
       note: {
         en: 'Phone excluded; a catalogue stereo kit plus printed shells, with no custom machining.',
@@ -686,8 +686,8 @@ export const HARDWARE_PAGE = {
         zh: 'Ego-Capture 用能买到、能打印、能替换的零件搭起来：货架上的 2UQ2 双目套件、桌面打印机打出的外壳、一台普通 Android 手机负责录制，标定在一台标准 Ubuntu 桌面上完成。没有定制板、没有采集盒，也没有按席位收费的软件。',
       },
       {
-        en: 'A small-batch headband lands around US$100–200 in parts, phone excluded — the stereo kit is most of it, the printed shell a few dollars of filament. For the price of one commercial head-mounted rig, a lab can build half a dozen of these.',
-        zh: '小批量装一台头环，零件成本约 ¥700–1,400（不含手机）——大头是双目套件，外壳只是几美元的耗材。一台商用头戴采集设备的价钱，够一个实验室做五六台这样的头环。',
+        en: 'A small-batch headband lands around ¥1,200 in parts, phone excluded — the stereo kit is most of it, the printed shell a few dollars of filament. For the price of one commercial head-mounted rig, a lab can build half a dozen of these.',
+        zh: '小批量装一台头环，零件成本约 ¥1,200（不含手机）——大头是双目套件，外壳只是几美元的耗材。一台商用头戴采集设备的价钱，够一个实验室做五六台这样的头环。',
       },
     ] as Bi[],
     compareLead: {
@@ -708,7 +708,7 @@ export const HARDWARE_PAGE = {
           values: [
             { en: 'You own one', zh: '手边就有' },
             { en: '≈ US$1,000', zh: '≈ US$1,000' },
-            { en: '≈ US$100–200', zh: '≈ ¥700–1,400' },
+            { en: '≈ ¥1,200', zh: '≈ ¥1,200' },
           ],
         },
         {

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 /**
- * The title page of a small work: name, one paragraph, the way out, and the
- * rig drawn once in full. No cover film, no masthead-sized animation — the
- * page is a note, not a release.
+ * The title page of the work: name, one paragraph, the way out, and the two
+ * finished builds side by side — the pair is the point of the enclosure.
  */
 import { HARDWARE_PAGE } from '@/content'
 import { useI18n } from '@/composables/useI18n'
@@ -10,7 +9,6 @@ import { sitePath } from '@/composables/useSitePath'
 
 const { t } = useI18n()
 const meta = HARDWARE_PAGE.meta
-const shot = meta.figure
 </script>
 
 <template>
@@ -18,6 +16,7 @@ const shot = meta.figure
     <div class="shell">
       <p class="kicker">{{ t(meta.kicker) }}</p>
       <h1 class="hw-cover__title">{{ meta.title }}</h1>
+      <p class="hw-cover__hook">{{ t(meta.hook) }}</p>
 
       <div class="hw-cover__lead">
         <p class="hw-cover__lede">{{ t(meta.lede) }}</p>
@@ -50,11 +49,18 @@ const shot = meta.figure
         </div>
       </div>
 
-      <figure class="hw-shot">
-        <img :src="sitePath(shot.src)" :alt="t(shot.alt)" width="1800" height="750" />
+      <figure class="hw-shots">
+        <div class="hw-shots__row">
+          <div v-for="shot in meta.shots" :key="shot.src" class="hw-shots__item">
+            <img :src="sitePath(shot.src)" :alt="t(shot.alt)" width="1774" height="887" />
+            <p class="hw-shots__label">
+              <span class="hw-shots__name">{{ t(shot.label) }}</span>
+              <span class="hw-shots__meta">{{ t(shot.meta) }}</span>
+            </p>
+          </div>
+        </div>
         <figcaption>
-          <span>{{ t(shot.caption) }}</span>
-          <span>{{ shot.meta }}</span>
+          <span>{{ t(meta.shotsCaption) }}</span>
         </figcaption>
       </figure>
     </div>
@@ -77,25 +83,32 @@ const shot = meta.figure
   color: var(--ink);
 }
 
+.hw-cover__hook {
+  margin-top: clamp(0.9rem, 1.8vw, 1.2rem);
+  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.7rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
 .hw-cover__lead {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(1.4rem, 4vw, 3.5rem);
-  align-items: start;
+  gap: clamp(1.1rem, 2.4vw, 1.6rem);
   margin-top: clamp(1.05rem, 2.4vw, 1.7rem);
 }
 
-.hw-cover__side {
-  display: grid;
-  gap: clamp(0.9rem, 2vw, 1.3rem);
-  justify-items: start;
+.hw-cover__lede {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
 }
 
-.hw-cover__lede {
-  max-width: 34rem;
-  font-size: var(--fs-lead);
-  line-height: 1.65;
-  color: var(--ink-soft);
+.hw-cover__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
 }
 
 .hw-cover__actions {
@@ -113,22 +126,34 @@ const shot = meta.figure
   color: var(--ink-mute);
 }
 
-.hw-shot {
+/* ---- the two finished builds ---- */
+.hw-shots {
   margin: clamp(1.5rem, 3.2vw, 2.5rem) 0 0;
 }
 
-.hw-shot img {
+.hw-shots__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.8vw, 1.1rem);
+}
+
+.hw-shots__item {
+  min-width: 0;
+}
+
+.hw-shots__item img {
   width: 100%;
   border: 1px solid var(--line);
   background: #fff;
+  filter: var(--cover-filter);
 }
 
-.hw-shot figcaption {
+.hw-shots__label {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-top: 0.75rem;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.55rem;
   font-family: var(--ff-mono);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
@@ -136,11 +161,28 @@ const shot = meta.figure
   color: var(--ink-mute);
 }
 
-@media (max-width: 860px) {
-  .hw-cover__lead {
+.hw-shots__name {
+  color: var(--ink-soft);
+}
+
+.hw-shots figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-top: 0.9rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 720px) {
+  .hw-shots__row {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 1.35rem;
   }
 }
 </style>

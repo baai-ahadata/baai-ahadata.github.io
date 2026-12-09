@@ -993,41 +993,41 @@ export const HARDWARE_PAGE = {
     kicker: { en: 'Specs', zh: '规格' } satisfies Bi,
     title: { en: 'By the numbers.', zh: '用数字说话。' } satisfies Bi,
     intro: {
-      en: 'Reference build: the 25° curved shell, the 2UQ2 kit and a reference Android phone. Figures are typical for this build — measure your own print and camera batch.',
-      zh: '参考配置：25° 环形外壳、2UQ2 套件与一台参考 Android 手机。以下为这一配置的典型值，不构成保证；请以自己打印、自己那批相机的实测为准。',
+      en: 'Measured on the reference build: 25° curved shell, 2UQ2 kit and a Huawei STG-AL00. Frame rate, weight and storage are measurements; field of view and IMU rate are module specs.',
+      zh: '参考配置实测：25° 环形外壳、2UQ2 套件与华为 STG-AL00。帧率、重量与存储为实测值；视场角与 IMU 频率为模组规格。',
     } satisfies Bi,
     groups: [
       {
         label: { en: 'Optics & sensor', zh: '光学与传感' },
         items: [
-          { label: { en: 'Cameras', zh: '相机' }, value: { en: '2 × 1920 × 1080 · 30 fps target', zh: '2 × 1920 × 1080 · 目标 30 fps' } },
+          { label: { en: 'Cameras', zh: '相机' }, value: { en: '2 × 1920 × 1080, split from 3840 × 1080 MJPEG', zh: '2 × 1920 × 1080，由 3840 × 1080 MJPEG 拆分' } },
+          { label: { en: 'Frame rate', zh: '帧率' }, value: { en: '29.24–29.65 fps per eye, measured (30 fps target)', zh: '左右各 29.24–29.65 fps（目标 30 fps，实测）' } },
           { label: { en: 'Field of view', zh: '视场角' }, value: { en: '≈ 100° diagonal, per eye', zh: '单目对角 ≈ 100°' } },
-          { label: { en: 'Stereo baseline', zh: '双目基线' }, value: { en: '≈ 68 mm', zh: '≈ 68 mm' } },
           { label: { en: 'IMU', zh: 'IMU' }, value: { en: '6-axis · 200 Hz', zh: '六轴 · 200 Hz' } },
         ],
       },
       {
-        label: { en: 'Body & power', zh: '本体与供电' },
+        label: { en: 'Body & storage', zh: '本体与存储' },
         items: [
-          { label: { en: 'Weight', zh: '重量' }, value: { en: '≈ 120 g, strap included, cable excluded', zh: '≈ 120 g，含头带，不含线缆' } },
-          { label: { en: 'Power', zh: '供电' }, value: { en: '5 V from the phone · ≈ 1.5 W', zh: '手机 5 V 供电 · ≈ 1.5 W' } },
-          { label: { en: 'Recording', zh: '录制时长' }, value: { en: 'Storage-bound · ≈ 3 h per 64 GB', zh: '受存储限制 · 64 GB ≈ 3 小时' } },
-          { label: { en: 'Shells', zh: '外壳' }, value: { en: '1116 rectangular · 25° curved', zh: '1116 方形 · 25° 环形' } },
+          { label: { en: 'Weight', zh: '重量' }, value: { en: '107 g — 25° shell, assembled, strap excluded', zh: '107 g——25° 环形版装配后，不含头带' } },
+          { label: { en: 'Power', zh: '供电' }, value: { en: '5 V from the phone', zh: '手机 5 V 供电' } },
+          { label: { en: 'Storage', zh: '存储' }, value: { en: '≈ 21 GB per recorded hour', zh: '约 21 GB/小时' } },
+          { label: { en: 'Outputs', zh: '输出' }, value: { en: '2 × MKV · timestamps · IMU CSV · session meta (+WAV when audio is valid)', zh: '左右 MKV · 帧时间戳 · IMU CSV · 会话元数据（录音有效时另附 WAV）' } },
         ],
       },
       {
-        label: { en: 'Software', zh: '软件' },
+        label: { en: 'Software & phone', zh: '软件与手机' },
         items: [
-          { label: { en: 'Recorder', zh: '录制端' }, value: { en: 'Android 12+ · arm64 · USB host', zh: 'Android 12+ · arm64 · USB Host' } },
+          { label: { en: 'Recorder', zh: '录制端' }, value: { en: 'Android 12+ · arm64-v8a · USB host/OTG', zh: 'Android 12+ · arm64-v8a · USB Host/OTG' } },
+          { label: { en: 'Tested phone', zh: '测试机型' }, value: { en: 'Huawei STG-AL00', zh: '华为 STG-AL00' } },
           { label: { en: 'Calibration', zh: '标定' }, value: { en: 'AprilGrid 6×6 · Kalibr on Ubuntu', zh: 'AprilGrid 6×6 · Ubuntu 上的 Kalibr' } },
-          { label: { en: 'Interface', zh: '接口' }, value: { en: 'USB-C UVC · IMU via XU', zh: 'USB-C UVC · IMU 经 XU' } },
           { label: { en: 'Published', zh: '公开内容' }, value: { en: 'App · tools · CAD · targets', zh: 'App · 工具 · 结构 · 标定板' } },
         ],
       },
     ],
     note: {
-      en: 'Reference values for the current build; your print, phone and camera batch will vary.',
-      zh: '以上为当前配置的参考值；打印件、手机与相机批次不同会有差异。',
+      en: 'Frame rate, weight and storage are measured on this build; FOV and IMU rate are module specifications. Your print and camera batch will vary.',
+      zh: '帧率、重量与存储为本配置实测；视场角与 IMU 频率为模组规格。打印件与相机批次不同会有差异。',
     } satisfies Bi,
   },
 

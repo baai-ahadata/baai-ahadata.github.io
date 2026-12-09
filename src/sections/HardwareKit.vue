@@ -52,20 +52,6 @@ const repo = copy.repo
         </a>
       </div>
 
-      <div class="kit__more">
-        <span class="kit__more-label">{{ t(copy.licensesLabel) }}</span>
-        <a
-          v-for="item in copy.licenses"
-          :key="item.label.en"
-          class="kit__more-link"
-          :href="item.href"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {{ t(item.label) }}<span aria-hidden="true">↗</span>
-        </a>
-      </div>
-
       <a
         class="kit__repo"
         :href="repo.href"
@@ -91,6 +77,23 @@ const repo = copy.repo
       </div>
 
       <p class="kit__note">{{ t(copy.note) }}</p>
+
+      <div class="kit__licenses">
+        <span class="kit__licenses-label">{{ t(copy.licensesLabel) }}</span>
+        <div class="kit__licenses-grid">
+          <a
+            v-for="item in copy.licenses"
+            :key="item.label.en"
+            class="kit__license"
+            :href="item.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="kit__license-name">{{ t(item.label) }}</span>
+            <span class="kit__license-meta">{{ t(item.meta) }} ↗</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </template>
@@ -303,6 +306,52 @@ const repo = copy.repo
   }
 
   .kit__downloads {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kit__licenses {
+  margin-top: clamp(1.8rem, 3.4vw, 2.6rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.kit__licenses-label {
+  font-family: var(--ff-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.kit__licenses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.6rem;
+  margin-top: 0.7rem;
+}
+
+.kit__license {
+  display: grid;
+  gap: 0.12rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kit__license-name {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.kit__license-meta {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 640px) {
+  .kit__licenses-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

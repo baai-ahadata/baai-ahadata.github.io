@@ -619,10 +619,10 @@ export const HARDWARE_PAGE = {
     },
     {
       value: { en: 'App + shell', zh: 'App + 外壳' },
-      key: { en: 'Open source', zh: '开源' },
+      key: { en: 'Full workflow', zh: '全套流程' },
       note: {
-        en: 'Capture app Apache-2.0; shell CAD CERN-OHL-S-2.0; calibration and guides accessible.',
-        zh: '采集 App Apache-2.0；外壳 CAD CERN-OHL-S-2.0；标定与教程可获取。',
+        en: 'Capture app, shell CAD, calibration and guides, all accessible.',
+        zh: '采集 App、外壳 CAD、标定与教程，均可获取。',
       },
     },
     {
@@ -1081,11 +1081,13 @@ export const HARDWARE_PAGE = {
     licensesLabel: { en: 'Licences', zh: '许可' } satisfies Bi,
     licenses: [
       {
-        label: { en: 'Capture app — Apache-2.0', zh: '采集 App — Apache-2.0' },
+        label: { en: 'Capture app', zh: '采集 App' },
+        meta: { en: 'Apache-2.0', zh: 'Apache-2.0' },
         href: 'https://github.com/baai-ahadata/Ego-Capture/blob/main/LICENSE',
       },
       {
-        label: { en: 'Shell CAD — CERN-OHL-S-2.0', zh: '外壳 CAD — CERN-OHL-S-2.0' },
+        label: { en: 'Shell CAD', zh: '外壳 CAD' },
+        meta: { en: 'CERN-OHL-S-2.0', zh: 'CERN-OHL-S-2.0' },
         href: 'https://github.com/baai-ahadata/Ego-Capture/blob/main/LICENSE-hardware',
       },
     ],

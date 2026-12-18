@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="home">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,7 +13,7 @@
     <title>AhaData Group — Aha Data for Aha Moment</title>
     <meta
       name="description"
-      content="AhaData Group is a research team at BAAI, building the data layer that aligns human intent and robot action through HumanCOIN and RoboCOIN."
+      content="AhaData Group is a research team at BAAI, studying the moment before human intention becomes robot action."
     />
     <meta
       name="keywords"
@@ -24,9 +24,9 @@
     <!-- Add an absolute canonical + hreflang once the deployment domain is fixed. -->
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="img/cover-mannequin.jpg" fetchpriority="high" />
-    <link rel="preload" as="image" href="img/cover-robot-ai.jpg" fetchpriority="high" />
-    <meta name="theme-color" content="#d3e8fa" />
+    <link rel="preload" as="image" href="img/home-v6-diagonal-human.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/home-v6-diagonal-robot.webp" fetchpriority="high" />
+    <meta name="theme-color" content="#faf8f3" />
 
     <script>
       /* Resolve the colour theme before first paint; useTheme() takes over. */
@@ -48,7 +48,7 @@
           document.documentElement.dataset.themeMode = mode
           document.documentElement.style.colorScheme = theme
           const meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute('content', dark ? '#0b131b' : '#d3e8fa')
+          if (meta) meta.setAttribute('content', dark ? '#0c0d0e' : '#faf8f3')
         } catch {
           /* no storage / no matchMedia: the light default is fine */
         }
@@ -60,7 +60,7 @@
     <meta property="og:title" content="AhaData Group — Aha Data for Aha Moment" />
     <meta
       property="og:description"
-      content="Aha Data for Aha Moment. Human intent and robot action, recorded as one signal."
+      content="Aha Data for Aha Moment. We study the moment before human intention becomes robot action."
     />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
@@ -69,7 +69,7 @@
     <meta name="twitter:title" content="AhaData Group — Aha Data for Aha Moment" />
     <meta
       name="twitter:description"
-      content="Aha Data for Aha Moment. Human intent and robot action, recorded as one signal."
+      content="Aha Data for Aha Moment. We study the moment before human intention becomes robot action."
     />
     <script type="speculationrules">
       {
@@ -82,10 +82,10 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/home-I-f8buuF.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/base-4IOGwI1V.js">
-    <link rel="stylesheet" crossorigin href="./assets/base-C1NBuwhH.css">
-    <link rel="stylesheet" crossorigin href="./assets/home-CpxhYSSm.css">
+    <script type="module" crossorigin src="./assets/home-odgiL9Ki.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/base-Ce1OqrzR.js">
+    <link rel="stylesheet" crossorigin href="./assets/base-JYbjR84P.css">
+    <link rel="stylesheet" crossorigin href="./assets/home-BuDhb7xo.css">
   </head>
 
   <body>
@@ -104,13 +104,13 @@
           Aha Data for Aha Moment.
         </h1>
         <p style="margin: 0 0 1rem">
-          AhaData Group is a research team at BAAI, building the data layer that aligns human
-          intent and robot action through HumanCOIN and RoboCOIN.
+          AhaData Group is a research team at BAAI, studying the moment before human intention
+          becomes robot action.
         </p>
-        <ul style="margin: 0; padding-left: 1.2rem">
-          <li><a href="https://flagopen.github.io/HumanCOIN/">HumanCOIN — 12,500 hours of human manipulation</a></li>
-          <li><a href="https://flagopen.github.io/RoboCOIN/">RoboCOIN — 180K+ bimanual robot trajectories</a></li>
-        </ul>
+        <p style="margin: 0">
+          <a href="research.html">Research</a> · <a href="member.html">Member</a> ·
+          <a href="partners.html">Partners</a>
+        </p>
       </div>
     </noscript>
 

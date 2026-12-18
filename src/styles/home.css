@@ -1,0 +1,42 @@
+@import './editorial.css';
+
+.site--home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--editorial-canvas);
+}
+
+html:not([data-theme='dark']) .site--home {
+  /* Keep a little tonal depth behind the transparent hand artwork. */
+  --editorial-canvas:
+    radial-gradient(ellipse at 96% 5%, #eef4f7, transparent 58%),
+    radial-gradient(ellipse at 3% 85%, #f5efe5, transparent 60%),
+    linear-gradient(135deg, #faf8f3, #fdfcf9 55%, #f8f8f5);
+}
+
+.site--home > .nav {
+  flex: none;
+}
+
+.site--home main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.site--home .shell {
+  max-width: var(--shell-max);
+}
+
+html[data-page='home'] {
+  background: #faf8f3;
+  scrollbar-gutter: auto;
+}
+
+html[data-page='home'][data-theme='dark'] {
+  background: #0c0d0e;
+}
+

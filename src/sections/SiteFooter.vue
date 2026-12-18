@@ -3,20 +3,22 @@ import { FOOTER, SITE, UI } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import { sitePath } from '@/composables/useSitePath'
 
+defineProps<{ compact?: boolean }>()
+
 const { t } = useI18n()
 const year = new Date().getFullYear()
 const BAAI_MARK = 'img/baai-mark.png'
 
 function toTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' })
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
 }
 </script>
 
 <template>
-  <footer class="footer">
+  <footer class="footer" :class="{ 'footer--compact': compact }">
     <div class="shell">
       <div class="footer__main">
-        <div class="footer__brand-col">
+        <div v-if="!compact" class="footer__brand-col">
           <div class="footer__brand">
             <img :src="sitePath(BAAI_MARK)" alt="BAAI" />
             <span>AhaData</span>
@@ -146,4 +148,17 @@ function toTop() {
     align-items: flex-start;
   }
 }
+.footer--compact {
+  background: transparent;
+  border-top: 0;
+  padding-block: 0 clamp(1.5rem, 4vw, 3rem);
+}
+.footer--compact .shell::before {
+  content: '';
+  display: block;
+  border-top: 1px solid var(--line-strong);
+  margin-bottom: 1.15rem;
+}
+.footer--compact .footer__links a { font: 400 1rem/1.4 var(--ff-editorial); }
+.footer--compact .footer__bottom { margin-top: 0.9rem; border: 0; padding: 0; }
 </style>

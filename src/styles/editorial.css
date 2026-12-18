@@ -1,0 +1,113 @@
+/* Shared paper palette for the homepage and editorial subpages. */
+.editorial-surface {
+  --paper: #fff;
+  --surface: #ffffff;
+  --surface-2: #edf2f4;
+  --card-bg: #ffffff;
+  --hero-gradient: none;
+  --cover-flow-top: #f8f9fa;
+  --line: rgba(15, 28, 35, 0.11);
+  --line-strong: rgba(15, 28, 35, 0.23);
+  --axis-line: rgba(15, 28, 35, 0.23);
+  --ink: #0e181d;
+  --ink-body: #2e3a40;
+  --ink-soft: #5c686e;
+  --ink-mute: #7c888d;
+  --c-blue: #4d7e98;
+  --c-teal: #6f9790;
+  --c-amber: #b59272;
+  --t-blue: #e8eff4;
+  --t-teal: #e6efec;
+  --t-amber: #f1ebe3;
+  --action-bg: #172227;
+  --action-fg: #f7f9fa;
+  --action-bg-hover: #0b1418;
+  --home-spark: #8fc1dc;
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-sticky-bg: rgba(255, 255, 255, 0.92);
+  --logo-filter: none;
+  --shell-max: 1600px;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --editorial-display: clamp(2.65rem, 5.7vw, 6rem);
+  --editorial-heading: clamp(1.75rem, 2.7vw, 2.45rem);
+  --editorial-label: 400 0.69rem/1.4 var(--ff-mono);
+  --editorial-title-gap: clamp(1.05rem, 1.6vw, 1.55rem);
+  --editorial-section-gap: clamp(2.7rem, 5.5vw, 5.25rem);
+  --editorial-column-gap: clamp(1.5rem, 4vw, 4rem);
+  --editorial-canvas:
+    radial-gradient(ellipse at 94% 0%, #f3f7fa 0%, transparent 58%),
+    linear-gradient(165deg, #fdfbf8, #fff 64%);
+}
+
+html[data-theme='dark'] .editorial-surface {
+  --paper: #0c0d0e;
+  --surface: #111314;
+  --surface-2: #171a1b;
+  --card-bg: #111314;
+  --hero-gradient: none;
+  --cover-flow-top: #0d0f10;
+  --line: rgba(232, 238, 241, 0.11);
+  --line-strong: rgba(232, 238, 241, 0.24);
+  --axis-line: rgba(232, 238, 241, 0.24);
+  --ink: #eef2f3;
+  --ink-body: #d1d9dc;
+  --ink-soft: #a1adb2;
+  --ink-mute: #78858a;
+  --c-blue: #88b9d3;
+  --c-teal: #92beb5;
+  --c-amber: #cfb091;
+  --t-blue: #172229;
+  --t-teal: #182622;
+  --t-amber: #2a241c;
+  --action-bg: #eef2f3;
+  --action-fg: #111416;
+  --action-bg-hover: #ffffff;
+  --home-spark: #4b8cb2;
+  --nav-bg: rgba(12, 13, 14, 0.92);
+  --nav-sticky-bg: rgba(12, 13, 14, 0.86);
+  --logo-filter: invert(1);
+  --focus: 2px solid var(--c-blue);
+  --editorial-canvas:
+    radial-gradient(42% 62% at 74% 45%, rgba(56, 104, 130, 0.24), transparent 70%),
+    linear-gradient(180deg, #0d0f10 0%, #090a0b 100%);
+}
+
+
+html[data-style='editorial'] { --paper: #fff; scrollbar-gutter: auto; }
+html[data-style='editorial'][data-theme='dark'] { --paper: #0c0d0e; }
+
+/* A single baseline for the three editorial directories and research sections. */
+.editorial-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem var(--editorial-column-gap);
+  border-top: 1px solid var(--line-strong);
+  padding-block: 1rem 1.35rem;
+}
+.editorial-section-head h2 {
+  font: 400 var(--editorial-heading)/1.06 var(--ff-editorial);
+  letter-spacing: -0.035em;
+}
+.editorial-section-head__count {
+  color: var(--ink-soft);
+  font: var(--editorial-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-work.section { border: 0; padding-block: 0 var(--editorial-section-gap); }
+.editorial-work .editorial-section-head { padding-bottom: 0.65rem; }
+.editorial-work__intro {
+  margin-block: 0 clamp(1.35rem, 3vw, 2.5rem);
+  color: var(--ink-body);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+}
+.editorial-work .work-row { gap: var(--editorial-column-gap); }
+.editorial-work .work-row__media {
+  border: 1px solid var(--line);
+  border-radius: 0.15rem;
+  background: transparent;
+}
+.editorial-work .work-row__media img { aspect-ratio: auto; object-fit: contain; filter: none; }

@@ -31,7 +31,7 @@ const { t } = useI18n()
       <template v-for="link in work.links" :key="link.href">
         <a
           v-if="link.primary"
-          class="btn btn--sm btn--primary"
+          class="tlink work__primary"
           :href="link.external ? link.href : sitePath(link.href)"
           :target="link.external ? '_blank' : undefined"
           :rel="link.external ? 'noopener noreferrer' : undefined"
@@ -53,6 +53,8 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+.work__primary { color: var(--ink); font-weight: 500; }
+
 .work__kicker {
   font-family: var(--ff-mono);
   font-size: 0.62rem;
@@ -73,7 +75,6 @@ const { t } = useI18n()
 
 .work__lede {
   margin-top: 1.1rem;
-  max-width: 30rem;
   font-size: 0.95rem;
   line-height: 1.7;
   color: var(--ink-soft);

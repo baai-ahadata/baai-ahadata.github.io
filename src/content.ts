@@ -64,47 +64,61 @@ export const NAV: NavItem[] = [
   { id: 'partners', href: 'partners.html', label: { en: 'Partners', zh: '合作' } },
 ]
 
-export const SLOGAN = {
+export const HOME = {
   kicker: 'BAAI · AHADATA GROUP',
-  title: {
-    en: 'Aha Data for Aha Moment.',
-    zh: 'Aha Data for Aha Moment.',
-  } satisfies Bi,
-  footLeft: { en: 'Human intent / Robot action', zh: '人类意图 / 机器人动作' } satisfies Bi,
-  footRight: { en: 'One protocol', zh: '同一套协议' } satisfies Bi,
-  next: { en: 'Highlight', zh: '亮点' } satisfies Bi,
-}
-
-export const BELIEF = {
-  kicker: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
+  titleLines: ['Aha Data', 'for Aha Moment.'] as const,
   statement: {
-    en: 'Human intent is recorded before action. Robot action travels across bodies.',
-    zh: '人的意图在动作之前被记录，机器人的动作跨越不同身体。',
+    en: 'We study the moment before human intention becomes robot\u00A0action.',
+    zh: '我们研究人类意图化为机器人动作之前的一刻。',
   } satisfies Bi,
-  caption: {
-    en: 'HumanCOIN records the middle. RoboCOIN makes the action plural.',
-    zh: 'HumanCOIN 记录中间层，RoboCOIN 让动作跨越不同身体。',
+  artAlt: {
+    en: 'A human hand and a robotic hand reaching toward one another, linked by a thin blue thread with a small orb of pale blue light at its centre.',
+    zh: '一只人类的手与一只机器人的手伸向彼此，指尖以一根细蓝线相连，线的中央停着一点淡蓝色的光球。',
   } satisfies Bi,
-  observe: { en: 'Observe', zh: '观察' } satisfies Bi,
-  intent: { en: 'Intent', zh: '意图' } satisfies Bi,
-  act: { en: 'Act', zh: '动作' } satisfies Bi,
-  clock: { en: 'One clock', zh: '一个时钟' } satisfies Bi,
-  signals: 'gaze · sEMG · EEG',
-  embodiments: { en: '15 embodiments', zh: '15 种本体' } satisfies Bi,
-}
-
-export const HIGHLIGHT = {
-  num: '01',
-  kicker: { en: 'Highlight', zh: '亮点' } satisfies Bi,
-  research: { en: 'Read the research', zh: '查看研究' } satisfies Bi,
-}
-
-
-export const HERO = {
-  philosophy: {
-    en: 'Real robot + human · Physical + physiological',
-    zh: '真机 + 人类 · 物理 + 生理',
-  } satisfies Bi,
+  cta: {
+    research: { en: 'Research', zh: '研究' } satisfies Bi,
+    member: { en: 'Member', zh: '成员' } satisfies Bi,
+  },
+  belief: {
+    kicker: { en: 'Belief', zh: '信念' } satisfies Bi,
+    title: { en: 'What we believe', zh: '我们相信' } satisfies Bi,
+    statement: [
+      {
+        en: 'Human intent is recorded before action.',
+        zh: '人的意图在动作之前被记录。',
+      } satisfies Bi,
+      {
+        en: 'Robot action travels across bodies.',
+        zh: '机器人的动作跨越不同身体。',
+      } satisfies Bi,
+    ],
+    tenets: [
+      {
+        no: '01',
+        title: { en: 'Intent comes first.', zh: '意图先于动作。' },
+        body: {
+          en: 'A decision begins before movement.',
+          zh: '决定在动作开始之前便已形成。',
+        },
+      },
+      {
+        no: '02',
+        title: { en: 'Action is not one body.', zh: '动作不止一个身体。' },
+        body: {
+          en: 'The same intention can cross machines.',
+          zh: '同一个意图，可以跨越不同的机器。',
+        },
+      },
+      {
+        no: '03',
+        title: { en: 'Time holds them together.', zh: '时间让它们相连。' },
+        body: {
+          en: 'One clock turns two traces into one record.',
+          zh: '同一个时钟，把两条轨迹记成同一条记录。',
+        },
+      },
+    ],
+  },
 } as const
 
 export const DATA_HEAD = {
@@ -267,46 +281,6 @@ export const IMPACT = {
 
 }
 
-export interface Person {
-  name: string
-  role: Bi
-  bio: Bi
-  email?: string
-  home?: string
-}
-
-export const PEOPLE = {
-  num: '03',
-  kicker: { en: 'Member', zh: '成员' } satisfies Bi,
-  title: { en: 'The members.', zh: '成员。' } satisfies Bi,
-  lede: {
-    en: 'Two leads at BAAI. 51 authors on HumanCOIN and 80+ on RoboCOIN; the papers carry the full lists.',
-    zh: '两位负责人来自 BAAI。HumanCOIN 51 位作者、RoboCOIN 80+ 位作者；完整名单见论文。',
-  } satisfies Bi,
-  homeLabel: { en: 'Homepage', zh: '主页' } satisfies Bi,
-  members: [
-    {
-      name: 'Guocai Yao',
-      role: { en: 'Team lead', zh: '团队负责人' },
-      bio: {
-        en: 'Data access, collaboration and release logistics.',
-        zh: '负责数据获取、合作与发布事务。',
-      },
-      email: SITE.email,
-    },
-    {
-      name: 'Shihan Wu',
-      role: { en: 'Project lead', zh: '项目负责人' },
-      bio: {
-        en: 'HumanCOIN and RoboCOIN. Data engine and manipulation learning.',
-        zh: 'HumanCOIN 与 RoboCOIN，关注数据引擎与操作学习。',
-      },
-      email: 'shihan.wu.koorye@outlook.com',
-      home: 'https://koorye.github.io/home/',
-    },
-  ] satisfies Person[],
-}
-
 export interface PartnerItem {
   name: string
   logo?: string
@@ -320,13 +294,6 @@ export interface PartnerGroup {
 }
 
 export const PARTNERS = {
-  num: '04',
-  kicker: { en: 'Partners', zh: '合作' } satisfies Bi,
-  title: { en: 'Built together.', zh: '一起完成。' } satisfies Bi,
-  lede: {
-    en: '12 universities and 34 companies. Three across, with larger marks and names.',
-    zh: '12 所高校、34 家企业。每排三个，logo 与名称更大。',
-  } satisfies Bi,
   groups: [
     {
       id: 'universities',

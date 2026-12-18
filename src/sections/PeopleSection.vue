@@ -1,157 +1,72 @@
 <script setup lang="ts">
-import { PEOPLE } from '@/content'
+import EditorialSectionHead from '@/components/EditorialSectionHead.vue'
+import { MEMBER_GROUPS } from '@/members'
 import { useI18n } from '@/composables/useI18n'
-import SectionHead from '@/components/SectionHead.vue'
+import { sitePath } from '@/composables/useSitePath'
 
 const { t } = useI18n()
 </script>
 
 <template>
-  <section id="member" class="section">
-    <div class="shell">
-      <SectionHead :num="PEOPLE.num" :kicker="PEOPLE.kicker" :title="PEOPLE.title" :aside="PEOPLE.lede" />
-
-      <div class="members">
-        <article
-          v-for="(person, index) in PEOPLE.members"
-          :key="person.name"
-          v-reveal
-          class="member"
-        >
-          <div class="member__head">
-            <span class="member__index">{{ String(index + 1).padStart(2, '0') }}</span>
-            <h3 class="member__name">
-            <a
-              v-if="person.home"
-              :href="person.home"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ person.name }} <span class="member__arrow" aria-hidden="true">↗</span></a>
-            <template v-else>{{ person.name }}</template>
-            </h3>
+  <div class="shell roster">
+    <section v-for="group in MEMBER_GROUPS" :key="group.id" class="roster__group" :aria-labelledby="group.id">
+      <EditorialSectionHead :id="group.id" :title="group.title" :count="group.members.length" />
+      <div class="roster__members">
+        <article v-for="person in group.members" :key="person.id" class="person">
+          <div class="person__portrait" aria-hidden="true">
+            <img v-if="person.photo" :src="sitePath(`img/members/${person.id}.webp`)" alt="" width="208" height="260" loading="lazy" decoding="async" />
+            <span v-else>{{ person.name.en.split(' ').map((part) => part[0]).join('') }}</span>
           </div>
-          <p class="member__role">{{ t(person.role) }}</p>
-          <p class="member__bio">{{ t(person.bio) }}</p>
-          <div class="member__links">
-            <a v-if="person.email" :href="`mailto:${person.email}`">{{ person.email }}</a>
-            <a
-              v-if="person.home"
-              :href="person.home"
-              target="_blank"
-              rel="noopener noreferrer"
-            >{{ t(PEOPLE.homeLabel) }} <span aria-hidden="true">↗</span></a>
+          <div class="person__info">
+            <h3>{{ t(person.name) }}</h3>
+            <p class="person__role">{{ t(person.role) }}</p>
+            <p v-if="person.school && (group.id === 'interns' || group.id === 'collaborating-students')" class="person__school">{{ t(person.school) }}</p>
+            <div class="person__bio">
+              <p v-for="paragraph in t(person.bio).split('\n\n')" :key="paragraph">{{ paragraph }}</p>
+            </div>
+            <ul v-if="person.links?.length" class="person__links">
+              <li v-for="link in person.links" :key="link.href">
+                <a class="tlink" :href="link.href" target="_blank" rel="noopener noreferrer">{{ t(link.label) }} <span aria-hidden="true">↗</span></a>
+              </li>
+            </ul>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <style scoped>
-.members {
+.roster__group { padding-bottom: var(--editorial-section-gap); }
+.person {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line-strong);
+  grid-template-columns: clamp(9rem, 15vw, 13rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3.2vw, 3rem);
+  padding-block: clamp(1.2rem, 2.4vw, 2.15rem);
 }
-
-.member {
-  min-width: 0;
-  padding: 1.35rem 2.4rem 1.5rem 0;
-}
-
-.member + .member {
-  padding-right: 0;
-  padding-left: 2.4rem;
-  border-left: 1px solid var(--line);
-}
-
-.member__head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.8rem;
-}
-
-.member__index {
-  flex: none;
-  font-family: var(--ff-mono);
-  font-size: 0.48rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-mute);
-}
-
-.member__name {
-  margin: 0;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.member__name a {
-  padding-bottom: 1px;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur-1) var(--ease);
-}
-
-.member__name a:hover {
-  border-bottom-color: var(--ink);
-}
-
-.member__arrow {
-  font-size: 0.8em;
-  color: var(--ink-mute);
-}
-
-.member__role {
-  margin-top: 0.4rem;
-  font-family: var(--ff-mono);
-  font-size: 0.53rem;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--c-blue);
-}
-
-.member__bio {
-  margin-top: 0.8rem;
-  max-width: 26rem;
-  font-size: 0.84rem;
-  line-height: 1.6;
+.person:first-child { padding-top: 0.45rem; }
+.person + .person { border-top: 1px solid var(--line); }
+.person__info { padding-top: 0.2rem; }
+.person__portrait {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
   color: var(--ink-soft);
+  font: 400 clamp(1.35rem, 3vw, 2.2rem) var(--ff-editorial);
+  border-radius: 0.15rem;
 }
-
-.member__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  margin-top: 1.15rem;
-  padding-top: 0;
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-}
-
-.member__links a {
-  border-bottom: 1px solid transparent;
-  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
-}
-
-.member__links a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--line-strong);
-}
-
-@media (max-width: 900px) {
-  .members {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .member {
-    padding: 1.2rem 0 1.3rem;
-  }
-
-  .member + .member {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
+.person__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
+.person h3 { font: 400 clamp(1.45rem, 2.35vw, 2.2rem)/1.05 var(--ff-editorial); text-wrap: wrap; }
+.person__role { margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink); }
+.person__school { margin-top: 0.2rem; font-size: 0.83rem; color: var(--ink-soft); }
+.person__bio { margin-top: 0.65rem; font-size: 0.94rem; line-height: 1.55; }
+.person__bio p + p { margin-top: 0.6em; }
+.person__links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; }
+@media (max-width: 640px) {
+  .person { grid-template-columns: clamp(5.25rem, 24vw, 8rem) minmax(0, 1fr); }
 }
 </style>

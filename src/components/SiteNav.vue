@@ -14,7 +14,10 @@ import { sitePath } from '@/composables/useSitePath'
 
 const { t, isZh, toggle: toggleLang } = useI18n()
 const { resolved, toggle: toggleTheme } = useTheme()
-const props = withDefaults(defineProps<{ active?: string }>(), { active: '' })
+const props = withDefaults(defineProps<{ active?: string; overlay?: boolean }>(), {
+  active: '',
+  overlay: false,
+})
 const { progress, atTop } = useScrollSpy([])
 const active = computed(() => props.active)
 const navEl = ref<HTMLElement | null>(null)
@@ -104,7 +107,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header ref="navEl" class="nav" :class="{ 'is-scrolled': !atTop }" :style="{ '--nav-surface': navSurface }">
+  <header
+    ref="navEl"
+    class="nav"
+    :class="{ 'is-scrolled': !atTop, 'is-overlay': overlay }"
+    :style="{ '--nav-surface': navSurface }"
+  >
     <div class="nav__inner">
       <a class="nav__brand" :href="sitePath('./')" :aria-label="`${SITE.group} home`" @click="onInternalNav($event, sitePath('./'))">
         <img class="nav__logo" :src="sitePath(BAAI_MARK)" alt="BAAI" />
@@ -201,6 +209,38 @@ onBeforeUnmount(() => {
   border-bottom-color: var(--line);
 }
 
+/* Homepage: let the masthead sit on the cover, then settle onto paper
+   once the cover has scrolled away. */
+.nav.is-overlay {
+  background: transparent;
+}
+
+.nav.is-overlay.is-scrolled {
+  border-bottom-color: var(--line);
+  background: var(--nav-sticky-bg, var(--paper));
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.nav.is-overlay .nav__progress {
+  transition: transform 80ms linear, opacity var(--dur-2) var(--ease);
+}
+
+.nav.is-overlay:not(.is-scrolled) .nav__progress {
+  opacity: 0;
+}
+
+.nav.is-overlay .nav__mobile {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--nav-sticky-bg, var(--paper));
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+}
+
 .nav__inner {
   display: flex;
   align-items: center;
@@ -253,6 +293,12 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: clamp(1rem, 1.5vw, 1.6rem);
+}
+
+@media (min-width: 901px) {
+  .nav.is-overlay .nav__links { margin-left: auto; }
+  .nav.is-overlay .nav__links a { font-family: var(--ff-editorial); font-size: 1rem; }
+  .nav.is-overlay .nav__actions { margin-left: 0; }
 }
 
 .nav__links a {
@@ -399,5 +445,11 @@ onBeforeUnmount(() => {
   .nav__inner {
     gap: 1rem;
   }
+}
+
+@media (max-width: 350px) {
+  .nav__inner, .nav__brand { gap: 0.45rem; }
+  .nav__actions { gap: 0.1rem; }
+  .nav__logo { height: 16px; }
 }
 </style>

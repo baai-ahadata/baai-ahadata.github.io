@@ -26,7 +26,13 @@ function apply() {
   root.dataset.themeMode = mode.value
   root.style.colorScheme = theme
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b131b' : '#d3e8fa')
+  if (meta) {
+    const home = root.dataset.page === 'home'
+    const editorial = home || root.dataset.style === 'editorial'
+    const light = home ? '#faf8f3' : editorial ? '#ffffff' : '#d3e8fa'
+    const dark = editorial ? '#0c0d0e' : '#0b131b'
+    meta.setAttribute('content', theme === 'dark' ? dark : light)
+  }
 }
 
 function setMode(next: ThemeMode) {

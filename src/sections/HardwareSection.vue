@@ -9,18 +9,19 @@
 import { HARDWARE, HARDWARE_HEAD } from '@/content'
 import { useI18n } from '@/composables/useI18n'
 import { sitePath } from '@/composables/useSitePath'
-import SectionHead from '@/components/SectionHead.vue'
+import EditorialSectionHead from '@/components/EditorialSectionHead.vue'
 import WorkText from '@/components/WorkText.vue'
 
 const { t } = useI18n()
 </script>
 
 <template>
-  <section id="hardware" class="section hardware">
+  <section id="hardware" class="section hardware editorial-work" aria-labelledby="hardware-title">
     <div class="shell">
-      <SectionHead v-bind="HARDWARE_HEAD" />
+      <EditorialSectionHead id="hardware-title" :title="HARDWARE_HEAD.kicker" />
+      <p class="editorial-work__intro">{{ t(HARDWARE_HEAD.aside) }}</p>
 
-      <article v-reveal class="work-row">
+      <article class="work-row">
         <figure class="work-row__figure">
           <div class="work-row__media">
             <img

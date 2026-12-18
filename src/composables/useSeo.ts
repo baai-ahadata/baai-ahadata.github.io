@@ -10,16 +10,16 @@ const META = {
   en: {
     title: 'AhaData Group — Aha Data for Aha Moment',
     description:
-      'AhaData Group is a research team at BAAI, building the data layer that aligns human intent and robot action through HumanCOIN and RoboCOIN.',
+      'AhaData Group is a research team at BAAI, studying the moment before human intention becomes robot action.',
     social:
-      'Aha Data for Aha Moment. Human intent and robot action, recorded as one signal.',
+      'Aha Data for Aha Moment. We study the moment before human intention becomes robot action.',
     locale: 'en_US',
   },
   zh: {
     title: 'AhaData Group — Aha Data for Aha Moment',
     description:
-      'AhaData Group 是 BAAI 的一支研究团队，构建连接人类意图与机器人动作的数据层：HumanCOIN 与 RoboCOIN。',
-    social: 'Aha Data for Aha Moment。让人类意图与机器人动作成为同一条信号。',
+      'AhaData Group 是 BAAI 的一支研究团队，研究人类意图成为机器人动作之前的那一刻。',
+    social: 'Aha Data for Aha Moment。我们研究人类意图成为机器人动作之前的那一刻。',
     locale: 'zh_CN',
   },
 } as const

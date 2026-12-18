@@ -9,3 +9,15 @@ dist/
 .remote/
 .deploy/
 .tmp*/
+
+# Local design exploration, preview renders, and unused art
+/cover-concepts/
+/home-concepts/
+/image-output/
+/interval/
+/preview*.png
+/preview*.mp4
+/preview*.webm
+/public/img/home-hands-*.webp
+/public/img/home-v6-human.webp
+/public/img/home-v6-robot.webp

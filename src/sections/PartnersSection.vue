@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import EditorialSectionHead from '@/components/EditorialSectionHead.vue'
 import { PARTNERS } from '@/content'
-import SectionHead from '@/components/SectionHead.vue'
+import { sitePath } from '@/composables/useSitePath'
 import { useI18n } from '@/composables/useI18n'
 
 const { t } = useI18n()
@@ -9,28 +10,19 @@ const { t } = useI18n()
 <template>
   <section id="partners" class="section">
     <div class="shell">
-      <SectionHead
-        :num="PARTNERS.num"
-        :kicker="PARTNERS.kicker"
-        :title="PARTNERS.title"
-        :aside="PARTNERS.lede"
-      />
-
       <div class="partners">
         <section
           v-for="group in PARTNERS.groups"
           :key="group.id"
           class="partners__group"
+          :aria-labelledby="group.id"
         >
-          <header class="partners__head">
-            <h3 class="partners__label">{{ t(group.label) }}</h3>
-            <span class="partners__count">{{ group.items.length }}</span>
-          </header>
+          <EditorialSectionHead :id="group.id" :title="group.label" :count="group.items.length" />
 
           <ul class="partner-grid">
             <li v-for="item in group.items" :key="item.name" class="partner">
               <span class="partner__logo" aria-hidden="true">
-                <img v-if="item.logo" :src="item.logo" alt="" />
+                <img v-if="item.logo" :src="sitePath(item.logo)" alt="" loading="lazy" decoding="async" />
                 <span v-else class="partner__mark">{{ item.mark }}</span>
               </span>
               <span class="partner__name">{{ item.name }}</span>
@@ -48,53 +40,23 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
-.partners {
-  border-top: 1px solid var(--line-strong);
-}
+.section { border: 0; padding-top: 0; }
 
-.partners__group {
-  padding: 0.6rem 0 0.7rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.partners__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.25rem;
-}
-
-.partners__label {
-  margin: 0;
-  font-family: var(--ff-mono);
-  font-size: 0.56rem;
-  font-weight: 400;
-  letter-spacing: 0.13em;
-  line-height: 1.6;
-  text-transform: uppercase;
-  color: var(--c-blue);
-}
-
-.partners__count {
-  font-family: var(--ff-mono);
-  font-size: 0.48rem;
-  color: var(--ink-mute);
-}
+.partners__group { padding-bottom: var(--editorial-section-gap); }
 
 .partner-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1.4rem, 3vw, 2.6rem);
+  column-gap: var(--editorial-column-gap);
 }
 
 .partner {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  min-height: 4rem;
+  min-height: 4.2rem;
   padding: 0.5rem 0;
-  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .partner__logo {
@@ -133,9 +95,9 @@ const { t } = useI18n()
 .partner__name {
   min-width: 0;
   margin-top: 0;
-  font-size: 0.7rem;
+  font-size: 0.94rem;
   line-height: 1.35;
-  color: var(--ink-soft);
+  color: var(--ink-body);
 }
 
 :global(html[data-theme='dark'] .partner__logo) {
@@ -150,7 +112,7 @@ const { t } = useI18n()
   gap: 0.5rem 2rem;
   padding-top: 0.9rem;
   font-family: var(--ff-mono);
-  font-size: 0.54rem;
+  font-size: 0.71rem;
   line-height: 1.6;
   color: var(--ink-mute);
 }
@@ -181,7 +143,7 @@ const { t } = useI18n()
   }
 
   .partner__name {
-    font-size: 0.68rem;
+    font-size: 0.88rem;
   }
 
   .partners__foot {
